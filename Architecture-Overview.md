@@ -27,7 +27,34 @@ The main components of the architecture are described below, with code snippets 
 
 This file serves as the entry point for the FastAPI application. It defines the API endpoints and integrates various modules to handle requests.
 
-`1from fastapi import FastAPI 2from app.api.v1 import grants, keywords, webhooks, organizations, email 3from fastapi.middleware.cors import CORSMiddleware 4 5app = FastAPI() 6 7# CORS setup 8origins = [ 9    "http://localhost", 10    "http://localhost:8080", 11    "*", 12] 13 14app.add_middleware( 15    CORSMiddleware, 16    allow_origins=origins, 17    allow_credentials=True, 18    allow_methods=["*"], 19    allow_headers=["*"], 20) 21 22# Include routers 23app.include_router(grants.router) 24app.include_router(keywords.router) 25app.include_router(webhooks.router) 26app.include_router(organizations.router) 27app.include_router(email.router)`
+`from fastapi import FastAPI 
+from app.api.v1 import grants, keywords, webhooks, organizations, email 
+from fastapi.middleware.cors 
+import CORSMiddleware 
+
+app = FastAPI() 
+
+# CORS setup 
+origins = [ 
+    "http://localhost", 
+    "http://localhost:8080", 
+    "*", 
+] 
+
+app.add_middleware( 
+    CORSMiddleware, 
+    allow_origins=origins, 
+    allow_credentials=True, 
+    allow_methods=["*"], 
+    allow_headers=["*"], 
+) 
+
+# Include routers 
+app.include_router(grants.router) 
+app.include_router(keywords.router) 
+app.include_router(webhooks.router) 
+app.include_router(organizations.router) 
+app.include_router(email.router)`
 
 **Explanation:**
 
@@ -39,7 +66,9 @@ This file serves as the entry point for the FastAPI application. It defines the 
 
 This file manages the application's configuration using environment variables.
 
-`1import os 2from dotenv import load_dotenv 3 4load_dotenv() 5 6class Settings: 7    SECRET_KEY: str = os.getenv("SECRET_KEY") 8    WEBHOOK_SECRET: str = os.getenv("WEBHOOK_SECRET") 9    SUPABASE_URL: str = os.getenv("SUPABASE_URL") 10    SUPABASE_KEY: str = os.getenv("SUPABASE_KEY") 11    OPENAI_API_KEY: str = os.getenv("OPENAI_API_KEY") 12    OLLAMA_API_URL: str = os.getenv("OLLAMA_API_URL", "http://localhost:11434") 13    API_BASE_URL: str = os.getenv("API_BASE_URL", "http://localhost:8020/api/v1") 14 15settings = Settings()`
+`import os 
+from dotenv import load_dotenv 
+load_dotenv() 5 6class Settings: 7    SECRET_KEY: str = os.getenv("SECRET_KEY") 8    WEBHOOK_SECRET: str = os.getenv("WEBHOOK_SECRET") 9    SUPABASE_URL: str = os.getenv("SUPABASE_URL") 10    SUPABASE_KEY: str = os.getenv("SUPABASE_KEY") 11    OPENAI_API_KEY: str = os.getenv("OPENAI_API_KEY") 12    OLLAMA_API_URL: str = os.getenv("OLLAMA_API_URL", "http://localhost:11434") 13    API_BASE_URL: str = os.getenv("API_BASE_URL", "http://localhost:8020/api/v1") 14 15settings = Settings()`
 
 **Explanation:**
 
